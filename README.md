@@ -1,4 +1,4 @@
-#LORDCRYPT 🔐
+<h1> LORDCRYPT 🔐 </h1>
 
 Privacy. Integrity. Control.
 
