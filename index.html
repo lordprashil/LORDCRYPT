@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>LORDCRYPT · Your Files. Your Privacy.</title>
+<meta name="description" content="LORDCRYPT encrypts PDFs and images locally in your browser with AES-256-GCM. Files are not uploaded for encryption.">
+<style>
+:root{--bg:#08090D;--bg2:#0D1018;--bg3:#121622;--blue:#8295FF;--violet:#B6A4FF;--mblue:#5369C9;--t1:#F5F6FA;--t2:#A0A5B5;--t3:#686F80;--line:rgba(255,255,255,.09);--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 80% -10%,rgba(130,149,255,.12),transparent 60%),radial-gradient(700px 400px at -10% 40%,rgba(182,164,255,.07),transparent 60%)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--t3);text-transform:uppercase}
+.lead{color:var(--t2);font-size:18px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(8,9,13,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em}
+.links{display:flex;gap:28px;font-size:14px;color:var(--t2)}
+.links a:hover{color:var(--t1)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--t1);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:14px 22px;font-weight:600;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:12px}
+.btn-blue{background:linear-gradient(180deg,#93A4FF,#5369C9);color:#fff;border-color:transparent;box-shadow:0 8px 30px rgba(83,105,201,.35)}
+.btn-violet{background:linear-gradient(180deg,#CBBFFF,#8F7BEA);color:#0B0B14;border-color:transparent;box-shadow:0 8px 30px rgba(182,164,255,.25)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 80px}
+.badge{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(130,149,255,.08);border:1px solid rgba(130,149,255,.28);font-size:13px;color:var(--t2)}
+.badge b{letter-spacing:.12em;color:var(--violet);font-weight:700}
+h1{font-size:clamp(40px,6vw,74px);line-height:1.02;margin:18px 0 20px}
+h1 span{background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ctas{margin-top:36px}
+.cta-main{width:100%;padding:20px 18px;font-size:17px;letter-spacing:.04em}
+.ctas svg{flex:none}
+.note{margin-top:14px;font-size:13px;color:var(--t3)}
+
+/* ANIMATED VAULT */
+.vault{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:0 auto;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(130,149,255,.10),transparent 60%),var(--bg2);border:1px solid var(--line)}
+.ring{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:1px dashed rgba(182,164,255,.35);animation:spin 26s linear infinite}
+.ring.r2{width:340px;height:340px;margin:-170px 0 0 -170px;border-color:rgba(130,149,255,.18);animation-duration:40s;animation-direction:reverse}
+.core{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:30px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#1C2442,#0D1018);border:1px solid rgba(130,149,255,.45);box-shadow:0 0 60px rgba(130,149,255,.28);animation:pulse 4s ease-in-out infinite}
+.file{position:absolute;width:56px;height:70px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--t2);animation:fly 7s ease-in infinite;opacity:0}
+.f1{left:14%;top:18%;--dx:150px;--dy:120px}
+.f2{left:18%;top:62%;--dx:150px;--dy:-80px;animation-delay:2.3s}
+.f3{left:70%;top:22%;--dx:-140px;--dy:110px;animation-delay:4.6s;border-color:rgba(182,164,255,.35)}
+.chip{position:absolute;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--violet);opacity:0;animation:drift 7s linear infinite}
+.c1{left:30%;top:36%;animation-delay:1.2s}
+.c2{left:60%;top:60%;animation-delay:3.4s}
+.c3{left:42%;top:72%;animation-delay:5.6s}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 80px rgba(182,164,255,.35)}}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:1}60%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.55)}75%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@keyframes drift{0%{opacity:0;transform:translateY(8px)}20%{opacity:.9}60%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+
+.vault svg{width:100%;height:100%;display:block}.nr{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.14)}.nt{fill:#A0A5B5;font:600 12px Inter,system-ui,sans-serif;text-anchor:middle;letter-spacing:.06em}.dot{fill:#8295FF;opacity:0;animation:inward 6s ease-in infinite}@keyframes inward{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:1}70%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.6)}80%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}.spin{transform-origin:200px 200px;animation:spin 26s linear infinite}.core{animation:pulse 4s ease-in-out infinite;transform-origin:200px 200px}@keyframes pulse{50%{filter:drop-shadow(0 0 14px rgba(182,164,255,.45))}}
+/* SECTIONS */
+.head{max-width:680px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,4vw,46px);margin:12px 0 14px;line-height:1.1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{padding:28px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(130,149,255,.12);border:1px solid rgba(130,149,255,.3);color:var(--blue);margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--t2);font-size:15px}
+.card ul{margin:16px 0 22px;padding:0;list-style:none;color:var(--t2);font-size:15px}
+.card li{padding:6px 0;border-top:1px solid var(--line)}
+.card .btn{margin-top:auto}
+.feat{display:flex;flex-direction:column}
+.feat.v .ico{background:rgba(182,164,255,.12);border-color:rgba(182,164,255,.35);color:var(--violet)}
+.feat .btn{align-self:flex-start}
+.tile{padding:26px}
+.tile h3{font-size:16px;letter-spacing:.06em;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.step{padding:28px}
+.step .n{font:700 13px ui-monospace,monospace;color:var(--violet);letter-spacing:.1em}
+.step h3{font-size:22px;margin:10px 0 8px}
+.step p{color:var(--t2)}
+.sec-list{display:grid;gap:14px;margin-top:8px}
+.sec-item{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:22px 24px;align-items:start}
+.sec-item h3{font-size:15px;letter-spacing:.08em;color:var(--t1)}
+.sec-item p{color:var(--t2);font-size:15px}
+.about{text-align:center;max-width:720px;margin:0 auto}
+.about h2{font-size:clamp(28px,4vw,42px);margin:12px 0 16px}
+.about p{color:var(--t2);font-size:17px}
+footer{border-top:1px solid var(--line);padding:48px 0 32px;background:var(--bg2)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+.foot nav2{display:flex;gap:24px;font-size:14px;color:var(--t2)}
+.foot nav2 a:hover{color:var(--t1)}
+.sig{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--t3);letter-spacing:.06em;line-height:1.8}
+.reveal{opacity:1}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:36px 0 56px}
+  .vault{max-width:420px}
+  .grid3,.steps{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .sec-item{grid-template-columns:1fr;gap:8px}
+  .links{display:none}
+  .burger{display:block}
+  .links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 20px}
+  .links.open a{padding:14px 0;border-top:1px solid var(--line)}
+  section{padding:64px 0}
+}
+@media (min-width:600px) and (max-width:900px){
+  .grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .ctas{grid-template-columns:1fr}
+  .nav .btn{display:none}
+  .wrap{padding:0 16px}
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .file,.chip{opacity:0}
+}
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="LORDCRYPT home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#8295FF" stroke-width="1.8"><rect x="4" y="11" width="18" height="12" rx="3"/><path d="M8 11V8a5 5 0 0 1 10 0v3"/><circle cx="13" cy="17" r="1.6" fill="#B6A4FF" stroke="none"/></svg>
+      LORDCRYPT
+    </a>
+    <div class="links" id="links">
+      <a href="#top">Home</a>
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#about">About</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-sm btn-blue" href="hub.html">Open App</a>
+      <button class="burger" id="burger" aria-controls="links" aria-expanded="false" aria-label="Open menu">Menu</button>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="badge"><b>100% FREE · NO ADS</b><span>Enjoy LORDCRYPT completely free, without advertisements, until March 2027.</span></div>
+    <p class="eyebrow" style="margin-top:28px">Private by design · Client-side encryption</p>
+    <h1>YOUR FILES.<br><span>YOUR PRIVACY.</span></h1>
+    <p class="lead">Protect your documents and images with modern encryption. Simple, secure and designed around your privacy.</p>
+
+    <div class="ctas"><a class="btn btn-blue cta-main" href="hub.html">TAKE ME TO ENCRYPTION →</a></div>
+    <p class="note">Works in your browser. Nothing is uploaded for encryption.</p>
+  </div>
+
+  <div class="vault" aria-hidden="true"><svg viewBox="0 0 400 400" role="img" aria-label="Seven file types enter the LORDCRYPT encryption core and leave encrypted"><defs><radialGradient id="cg"><stop offset="0" stop-color="#1C2442"/><stop offset="1" stop-color="#0D1018"/></radialGradient></defs><circle class="spin" cx="200" cy="200" r="150" fill="none" stroke="rgba(182,164,255,.28)" stroke-dasharray="4 8"/><circle cx="200" cy="200" r="80" fill="none" stroke="rgba(130,149,255,.16)"/><g transform="translate(200.0 50.0)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">PDF</text></g><g transform="translate(200.0 50.0)"><circle r="5" class="dot" style="--dx:0.0px;--dy:150.0px;animation-delay:0.00s"/></g><g transform="translate(317.3 106.5)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">IMG</text></g><g transform="translate(317.3 106.5)"><circle r="5" class="dot" style="--dx:-117.3px;--dy:93.5px;animation-delay:0.85s"/></g><g transform="translate(346.2 233.4)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">VID</text></g><g transform="translate(346.2 233.4)"><circle r="5" class="dot" style="--dx:-146.2px;--dy:-33.4px;animation-delay:1.70s"/></g><g transform="translate(265.1 335.1)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">AUD</text></g><g transform="translate(265.1 335.1)"><circle r="5" class="dot" style="--dx:-65.1px;--dy:-135.1px;animation-delay:2.55s"/></g><g transform="translate(134.9 335.1)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">FILE</text></g><g transform="translate(134.9 335.1)"><circle r="5" class="dot" style="--dx:65.1px;--dy:-135.1px;animation-delay:3.40s"/></g><g transform="translate(53.8 233.4)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">ZIP</text></g><g transform="translate(53.8 233.4)"><circle r="5" class="dot" style="--dx:146.2px;--dy:-33.4px;animation-delay:4.25s"/></g><g transform="translate(82.7 106.5)"><rect x="-32" y="-16" width="64" height="32" rx="10" class="nr"/><text y="5" class="nt">APK</text></g><g transform="translate(82.7 106.5)"><circle r="5" class="dot" style="--dx:117.3px;--dy:93.5px;animation-delay:5.10s"/></g><circle class="core" cx="200" cy="200" r="46" fill="url(#cg)" stroke="rgba(130,149,255,.5)"/><rect x="188" y="196" width="24" height="18" rx="4" fill="none" stroke="#B6A4FF" stroke-width="2"/><path d="M192 196v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#B6A4FF" stroke-width="2"/></svg></div>
+</header>
+
+<section id="privacy" class="wrap" style="padding-top:24px">
+  <div class="head">
+    <p class="eyebrow">Privacy assurance</p>
+    <h2>YOUR PRIVACY. YOUR CONTROL.</h2>
+    <p class="lead">Your files are processed locally in your browser. LORDCRYPT does not upload your files to a remote server for encryption.</p>
+  </div>
+  <div class="grid3">
+    <div class="glass tile">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></div>
+      <h3>LOCAL PROCESSING</h3>
+      <p>Files are handled directly in your browser.</p>
+    </div>
+    <div class="glass tile">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+      <h3>NO UNNECESSARY UPLOADS</h3>
+      <p>Your files do not need to be transferred to a remote server for local encryption.</p>
+    </div>
+    <div class="glass tile">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>AUTHENTICATED ENCRYPTION</h3>
+      <p>Data integrity is verified by AES-256-GCM authentication tags.</p>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="wrap" style="padding-top:24px">
+  <div class="head">
+    <p class="eyebrow">Features</p>
+    <h2>ONE VAULT.<br>EVERY FORMAT.</h2>
+  </div>
+  <div class="grid2">
+    <article class="glass card feat">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><rect x="9" y="13" width="6" height="5" rx="1"/></svg></div>
+      <h3>DOCUMENT ENCRYPTION</h3>
+      <p>Protect your PDF documents with modern authenticated encryption.</p>
+      <ul>
+        <li>PDF encryption and decryption</li>
+        <li>Password-based protection</li>
+        <li>Key-file protection</li>
+      </ul>
+    </article>
+    <article class="glass card feat v">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div>
+      <h3>IMAGE ENCRYPTION</h3>
+      <p>Protect your images with privacy-first encryption and decryption.</p>
+      <ul>
+        <li>Image encryption and decryption</li>
+        <li>PNG, JPEG, WebP and GIF, detected by file contents</li>
+        <li>Same password and key-file options</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:24px">
+  <div class="head">
+    <p class="eyebrow">How it works</p>
+    <h2>THREE STEPS.</h2>
+  </div>
+  <div class="steps">
+    <div class="glass step"><span class="n">01 — SELECT</span><h3>Choose a file</h3><p>Choose the PDF or image you want to protect.</p></div>
+    <div class="glass step"><span class="n">02 — ENCRYPT</span><h3>Protect it</h3><p>Your selected file is protected using LORDCRYPT's encryption implementation.</p></div>
+    <div class="glass step"><span class="n">03 — STORE</span><h3>Keep control</h3><p>Download your encrypted file and retain control of your data.</p></div>
+  </div>
+</section>
+
+<section id="security" class="wrap">
+  <div class="head">
+    <p class="eyebrow">Security</p>
+    <h2>SECURITY IS BUILT INTO THE FOUNDATION.</h2>
+    <p class="lead">Browser-side processing with authenticated encryption. No cryptographic certifications or independent audits are claimed.</p>
+  </div>
+  <div class="sec-list">
+    <div class="glass sec-item"><h3>CIPHER</h3><p>AES-256-GCM through the browser's Web Crypto API. Files are encrypted in 1 MiB chunks, each with its own nonce.</p></div>
+    <div class="glass sec-item"><h3>KEYS</h3><p>Password mode derives the key with PBKDF2-SHA-256 (600,000 iterations) and a random salt. Key-file mode uses a fresh random 256-bit key.</p></div>
+    <div class="glass sec-item"><h3>INTEGRITY</h3><p>The container header and chunk order are authenticated. Modified, reordered, duplicated or truncated data fails verification.</p></div>
+    <div class="glass sec-item"><h3>LIMITS</h3><p>Browser-side encryption does not protect against a compromised device, malicious browser extensions or compromised application code. Argon2id is not yet implemented.</p></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="about">
+    <p class="eyebrow">About LORDCRYPT</p>
+    <h2>PRIVACY SHOULD BE ACCESSIBLE TO EVERYONE.</h2>
+    <p>LORDCRYPT is built around a simple idea: your personal files should remain under your control. Powerful encryption should be straightforward, accessible and privacy-focused.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand" aria-label="LORDCRYPT home">
+        <svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#8295FF" stroke-width="1.8"><rect x="4" y="11" width="18" height="12" rx="3"/><path d="M8 11V8a5 5 0 0 1 10 0v3"/></svg>
+        LORDCRYPT
+      </a>
+      <div class="foot nav2" style="gap:24px">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="https://github.com/lordprashil/LORDCRYPT" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="sig">
+      <div>-By LORD P</div>
+      <div>©LORD P</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const burger = document.getElementById('burger');
+  const links = document.getElementById('links');
+  burger.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+</script>
+</body>
+</html>

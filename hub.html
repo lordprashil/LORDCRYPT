@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>LORDCRYPT · Encryption Hub</title>
+<meta name="description" content="Choose a LORDCRYPT tool: PDF, image, video, audio, universal files, archives or APK. All encryption runs in your browser.">
+<style>
+:root{--bg:#08090D;--bg2:#0D1018;--blue:#8295FF;--violet:#B6A4FF;--mblue:#5369C9;--t1:#F5F6FA;--t2:#A0A5B5;--t3:#686F80;--line:rgba(255,255,255,.09);--r:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 80% -10%,rgba(130,149,255,.12),transparent 60%),radial-gradient(700px 400px at -10% 40%,rgba(182,164,255,.07),transparent 60%)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:12px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--t3);text-transform:uppercase}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,9,13,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em}
+.back{font-size:14px;color:var(--t2)}
+.back:hover{color:var(--t1)}
+header{padding:64px 0 36px}
+header h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:14px 0 16px}
+header h1 span{background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+header .lead{color:var(--t2);font-size:18px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding-bottom:64px}
+.card{display:flex;flex-direction:column;padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(130,149,255,.35);box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 40px rgba(130,149,255,.10)}
+.ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(130,149,255,.12);border:1px solid rgba(130,149,255,.3);color:var(--blue);margin-bottom:18px}
+.card.v .ico{background:rgba(182,164,255,.12);border-color:rgba(182,164,255,.35);color:var(--violet)}
+.card h2{font-size:20px;margin-bottom:8px}
+.card p{color:var(--t2);font-size:15px;flex:1}
+.open{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--blue)}
+.card.v .open{color:var(--violet)}
+.open span{transition:transform .2s}
+.card:hover .open span{transform:translateX(4px)}
+.note{padding:0 0 56px;color:var(--t3);font-size:14px}
+footer{border-top:1px solid var(--line);padding:40px 0 32px;background:var(--bg2)}
+.sig{font-size:13px;color:var(--t3);letter-spacing:.06em;line-height:1.8}
+@media (max-width:600px){.nav .back{font-size:13px}header{padding:40px 0 24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="LORDCRYPT home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#8295FF" stroke-width="1.8"><rect x="4" y="11" width="18" height="12" rx="3"/><path d="M8 11V8a5 5 0 0 1 10 0v3"/><circle cx="13" cy="17" r="1.6" fill="#B6A4FF" stroke="none"/></svg>
+      LORDCRYPT
+    </a>
+    <a href="index.html" class="back">&larr; Back to home</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Encryption Hub</p>
+    <h1>CHOOSE YOUR<br><span>VAULT.</span></h1>
+    <p class="lead">Seven dedicated tools, one platform. Every tool encrypts and decrypts inside your browser, with the same LORDCRYPT format and AES-256-GCM protection.</p>
+  </header>
+
+  <div class="grid">
+    <a class="glass card" href="pdfs.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><rect x="9" y="13" width="6" height="5" rx="1"/></svg></div>
+      <h2>PDF Encryption</h2>
+      <p>Protect PDF documents with a password or a key file.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+
+    <a class="glass card v" href="images.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div>
+      <h2>Image Encryption</h2>
+      <p>Encrypt PNG, JPEG, WebP and GIF images. Files are checked by their contents.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+
+    <a class="glass card" href="video.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+      <h2>Video Encryption</h2>
+      <p>Encrypt whole video files such as MP4, MOV, MKV, WebM and AVI.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+
+    <a class="glass card v" href="audio.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg></div>
+      <h2>Audio Encryption</h2>
+      <p>Encrypt MP3, WAV, FLAC, AAC, OGG and other audio files byte for byte.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+
+    <a class="glass card" href="universal.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></div>
+      <h2>Universal File Encryption</h2>
+      <p>Encrypt Word, PowerPoint, Excel, text, CSV, PDF and other files.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+
+    <a class="glass card v" href="archive.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13h4"/></svg></div>
+      <h2>Archive Encryption</h2>
+      <p>Encrypt ZIP, 7Z, RAR, TAR, ISO and other archives without extracting them.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+
+    <a class="glass card" href="apk.html">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="8" width="12" height="11" rx="2"/><path d="M9 8V5M15 8V5M9 4l1 1M15 4l-1 1M3 11v5M21 11v5M9 19v2M15 19v2"/><circle cx="10" cy="12" r=".6" fill="currentColor"/><circle cx="14" cy="12" r=".6" fill="currentColor"/></svg></div>
+      <h2>APK Encryption</h2>
+      <p>Encrypt Android APK files up to 100 MB without modifying or re-signing them.</p>
+      <span class="open">Open Tool <span>→</span></span>
+    </a>
+  </div>
+
+  <p class="note">Files are never uploaded. Keep your password or key file safe, because LORDCRYPT cannot recover it.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">
+      <div>-By LORD P</div>
+      <div>©LORD P</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
