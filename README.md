@@ -1,6 +1,6 @@
 <div align="center">
 
-![LORDCRYPT](assets/lordcrypt-banner.jpg)
+![LORDCRYPT](./lordcrypt-banner.jpg)
 
 ### Private by design. Simple by nature.
 
